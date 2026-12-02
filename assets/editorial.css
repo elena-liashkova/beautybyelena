@@ -25,8 +25,25 @@ body { font: 1rem/1.6 var(--sans); }
 .brand strong { font: 700 1.17rem/1.2 var(--editorial-serif); }
 .header-contacts > .button { gap: 9px; min-height: 39px; padding-inline: 13px; }
 .email-button { min-width: 0; max-width: 100%; gap: 9px; }
-.email-button > [aria-hidden] { flex: none; }
 .email-button > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.email-icon {
+  position: relative;
+  flex: none;
+  width: 15px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+.email-icon::before {
+  position: absolute;
+  inset: -1px auto auto 50%;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateX(-50%) rotate(45deg);
+  content: '';
+}
 .site-footer { padding-block: clamp(16px, 3vw, 26px); }
 .site-footer a { overflow-wrap: anywhere; }
 .botanical-background::before, .botanical-background::after { content: none; }
