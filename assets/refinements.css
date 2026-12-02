@@ -240,9 +240,8 @@ h2, .section-heading h2, .author h2, .explore-card h2, .match-form h2,
 
 @media (max-width: 540px) {
   .botanical-background::before, .botanical-background::after { opacity: .10; }
-  .welcome, .welcome.without-portrait { grid-template-columns: 1fr; }
-  .welcome { --welcome-gap: 14px; }
-  .welcome-photo { width: clamp(112px, 32vw, 132px); margin-inline: auto; }
+  .welcome { display: flow-root; }
+  .welcome-photo { float: right; width: clamp(92px, 27vw, 132px); margin: 3px 0 10px 14px; }
   .brand strong { font-size: 1.05rem; }
   .brand-avatar { width: 36px; height: 36px; }
 }
@@ -445,3 +444,43 @@ h2, .section-heading h2, .author h2, .explore-card h2, .match-form h2,
 
 .contact-intro { flex: 0 0 100%; margin: 0; }
 .collab-contact .contact-intro { text-align: center; }
+
+@media (min-width: 1024px) {
+  .beauty-profile {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.85fr) minmax(0, 2fr);
+    max-width: 1060px;
+    padding: clamp(24px, 3vw, 40px);
+    column-gap: clamp(28px, 4vw, 54px);
+    background: var(--white);
+    box-shadow: 0 8px 28px rgb(58 37 29 / .06);
+  }
+
+  .beauty-profile-header {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    align-content: start;
+    gap: 14px;
+    padding: 6px 24px 24px 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .beauty-profile-header .eyebrow { color: var(--wine); }
+  .beauty-profile-header h2 { text-wrap: balance; }
+  .profile-detail { grid-column: 2; }
+  .beauty-profile-header + .profile-detail { border-top: 0; }
+
+  .profile-detail > summary {
+    grid-template-columns: minmax(0, 1fr) 12px;
+    grid-template-areas: "topic chevron" "tags chevron";
+    gap: 7px 14px;
+    padding: 14px 12px;
+  }
+
+  .profile-topic { padding: 0; }
+  .profile-tag { background: var(--cream); font-weight: 500; }
+  .profile-detail[open] { background: transparent; }
+  .profile-detail-body { padding: 0 32px 18px 12px; }
+}
