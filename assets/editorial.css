@@ -23,6 +23,10 @@ body { font: 1rem/1.6 var(--sans); }
 .site-header, .site-footer { background: var(--white); }
 .site-header { border-color: var(--line); }
 .brand strong { font: 700 1.17rem/1.2 var(--editorial-serif); }
+.header-contacts > .button { gap: 9px; min-height: 39px; padding-inline: 13px; }
+.email-button { min-width: 0; max-width: 100%; gap: 9px; }
+.email-button > [aria-hidden] { flex: none; }
+.email-button > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .site-footer { padding-block: clamp(16px, 3vw, 26px); }
 .site-footer a { overflow-wrap: anywhere; }
 .botanical-background::before, .botanical-background::after { content: none; }
@@ -260,7 +264,6 @@ main h1 em { color: inherit; }
   background: var(--cream);
 }
 .collab-contact .contact-intro { text-align: start; color: var(--wine); }
-.collab-contact .contact-email { min-width: 0; }
 .collab-inquiries { gap: 14px; margin: 0; padding: var(--editorial-inset); background: var(--cream); }
 .collab-options { gap: 0 16px; max-width: none; }
 .collab-options h3, .collab-card-content h3 { color: var(--wine); }
@@ -287,7 +290,12 @@ main h1 em { color: inherit; }
   .empties-feature-card .empties-photo img { width: min(100%, 132px); }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1160px) {
+  .header-row:has(.header-contacts) { grid-template-columns: minmax(0, 1fr) auto; padding-top: 12px; }
+  .header-row:has(.header-contacts) nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; padding-bottom: 6px; }
+}
+
+@media (max-width: 670px) {
   .header-row:has(.header-contacts) {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -295,8 +303,9 @@ main h1 em { color: inherit; }
     padding-block: 10px 8px;
   }
   .header-contacts { display: contents; }
-  .header-row .instagram-button { grid-area: 1 / 2; min-height: 44px; padding-inline: 9px; }
-  .header-row .header-email { grid-area: 3 / 1 / auto / -1; font-size: .83rem; }
+  .header-contacts > .button { min-height: 44px; padding-inline: 9px; }
+  .header-row .instagram-button { grid-area: 1 / 2; }
+  .header-row .email-button { grid-area: 3 / 1 / auto / -1; justify-self: start; margin-top: 4px; }
   .header-row:has(.header-contacts) nav { justify-content: space-between; gap: 0 4px; padding: 0; }
   .header-row nav a { font-size: .8rem; }
   .brand strong { font-size: 1.07rem; }
@@ -316,4 +325,5 @@ main h1 em { color: inherit; }
 @media (max-width: 370px) {
   .header-row:has(.header-contacts) nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
   .header-row nav a { justify-self: start; white-space: normal; }
+  .collab-contact .button { padding-inline: 10px; }
 }
